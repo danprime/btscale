@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# script: build_llms_txt
+# does: Rewrite (or --check) llms.txt from docs/product for the GitHub Pages site
+# usage: python3 scripts/build_llms_txt.py [--check]
+# tags: llms.txt, docs, product docs, github pages, ai assistants, agent-ready
 """Write llms.txt at the repo root, which GitHub Pages serves at the root of the site.
 
 llms.txt (https://llmstxt.org) is a short Markdown index that tells AI assistants what this app is

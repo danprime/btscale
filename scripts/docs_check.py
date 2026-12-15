@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# script: docs_check
+# does: Check the repo against the agent-ready docs standard (required files, front matter, freshness)
+# usage: python3 scripts/docs_check.py [--strict]
+# tags: docs, agent-ready, standard, compliance, lint, front matter
 """Agent-ready standard: docs compliance check.
 
 Usage:
