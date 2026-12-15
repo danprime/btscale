@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# script: check_jekyll
+# does: Fail if published Markdown/HTML has Liquid {{ or {% that would break the Jekyll Pages build
+# usage: python3 scripts/check_jekyll.py [--root .]
+# tags: jekyll, liquid, github pages, docs check, lint
 """Check files GitHub Pages (Jekyll) publishes for Liquid syntax.
 
 This repo is published by GitHub Pages' Jekyll build from `main`. Jekyll treats `{{ ... }}` and
