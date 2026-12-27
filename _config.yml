@@ -10,3 +10,5 @@ exclude:
   - vendor/ruby/
   # Kit template full of {{PLACEHOLDERS}}: Liquid would blank them out or fail the build
   - docs/decisions/0000-template.md
+  # Garmin watch code, not part of the site
+  - garmin/

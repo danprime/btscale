@@ -2,7 +2,7 @@
 title: Decisions
 summary: Plain-English index of the key decisions behind Brew Tool, linking to the full records.
 owner: Daniel Tse
-last_verified: 2026-11-06
+last_verified: 2026-12-27
 status: current
 standard_version: 1.0
 ---
@@ -13,6 +13,7 @@ Newest first. Full records live in the decisions folder.
 
 | # | Decision | Why, in one line | Status |
 | --- | --- | --- | --- |
+| [0010](../decisions/0010-garmin-library-in-this-repo.md) | Keep the Garmin watch library in this repository, for the BOOKOO scale only | It sits next to the notes on how the scale talks, and the BOOKOO is the scale in use | accepted |
 | [0009](../decisions/0009-more-scales-marked-needs-verification.md) | More scale brands are welcome, and each is marked "needs verification" until tried on a real scale | The owner has only a BOOKOO, so nothing else can be promised without testing | accepted |
 | [0008](../decisions/0008-sync-off-by-default-forgets-credentials.md) | Sync is off until switched on, and switching it off forgets the server and token | A device that has stopped syncing doesn't keep the secret; turning it back on means typing both again | accepted |
 | [0007](../decisions/0007-tests-with-fake-bluetooth.md) | Automated tests with a fake Bluetooth | Every feature can be tested without the real devices, in a real browser | accepted |

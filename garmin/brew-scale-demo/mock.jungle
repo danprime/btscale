@@ -1,0 +1,4 @@
+# For the simulator, which has no Bluetooth of its own.
+project.manifest = manifest.xml
+base.barrelPath = ../bookoo-scale/monkey.jungle
+base.excludeAnnotations = real
