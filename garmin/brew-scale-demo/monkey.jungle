@@ -1,0 +1,4 @@
+# The real app. mock.jungle builds the same app with a pretend scale.
+project.manifest = manifest.xml
+base.barrelPath = ../bookoo-scale/monkey.jungle
+base.excludeAnnotations = mock

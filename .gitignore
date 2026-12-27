@@ -6,3 +6,10 @@ CLAUDE.local.md
 .claude/settings.local.json
 # Built docs site
 _site/
+
+# Garmin builds and signing keys
+garmin/**/bin/
+*.prg
+*.barrel
+developer_key*
+*.der

@@ -63,6 +63,7 @@ On Windows, use `python` instead of `python3`.
 | `docs/decisions/` | Short decision records: `NNNN-<short-name>.md` |
 | `docs/runbooks/` | Procedures. Every skill below is a runbook here. |
 | `docs/incidents/` | Incident logs and postmortems |
+| `garmin/` | Garmin watch library and demo app (Monkey C, needs the Connect IQ SDK). Not part of the site. See its `README.md`. |
 | `README.md` | Developer reference: modules, screens, TDS behaviour, CSV format |
 | `tds_calculations.md` | Every TDS, k_v and extraction calculation, with worked examples |
 | `belka_portal_protocol.md`, `bookoo_protocols.md` | Bluetooth protocols of the two devices |
