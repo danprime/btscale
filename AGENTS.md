@@ -33,6 +33,10 @@ npx playwright test --browser=chromium     # Playwright specs in tests/ (mocked 
 python3 scripts/docs_check.py
 python3 scripts/check_jekyll.py   # no Liquid tags in files GitHub Pages publishes
 python3 scripts/build_llms_txt.py --check   # llms.txt matches docs/product (rewrite: drop --check)
+
+# Garmin watch app (only when working in garmin/; the web app needs none of this)
+python3 garmin/ciq.py check     # Java, Garmin SDK, device files and signing key: what is missing, and how to get it
+python3 garmin/ciq.py test      # then `preview` and `build`; see garmin/README.md
 ```
 
 On Windows, use `python` instead of `python3`.
@@ -63,7 +67,7 @@ On Windows, use `python` instead of `python3`.
 | `docs/decisions/` | Short decision records: `NNNN-<short-name>.md` |
 | `docs/runbooks/` | Procedures. Every skill below is a runbook here. |
 | `docs/incidents/` | Incident logs and postmortems |
-| `garmin/` | Garmin watch library and demo app (Monkey C, needs the Connect IQ SDK). Not part of the site. See its `README.md`. |
+| `garmin/` | Garmin watch library and demo app (Monkey C, needs the Connect IQ SDK). Not part of the site. Its `README.md` has setup, current status and next steps. |
 | `README.md` | Developer reference: modules, screens, TDS behaviour, CSV format |
 | `tds_calculations.md` | Every TDS, k_v and extraction calculation, with worked examples |
 | `belka_portal_protocol.md`, `bookoo_protocols.md` | Bluetooth protocols of the two devices |
@@ -126,6 +130,13 @@ stop and ask. Add a `Co-authored-by:` trailer for each person on commits made in
   `_config.yml` excludes files that must keep them (the decision template).
 - CI (`.github/workflows/playwright.yml`, `docs-check.yml`) runs on pushes to `main` only, by choice.
   Linux fonts differ from Windows, so layout tests can fail only in CI.
+- As of 2026-12-27 the Playwright run on GitHub fails before any test starts: Playwright 1.55.0 doesn't support the
+  runner's Ubuntu 26.04. Not fixed yet; pinning `runs-on` to `ubuntu-24.04` should do it. Until then, run Playwright locally.
+- Garmin work has no issue or spec: read `garmin/README.md` first, and keep its "Where things stand" up to date.
+  CI doesn't build it.
+- The Garmin signing key (`developer_key.der`) is private and lives in the owner's secrets manager. If `ciq.py check` says
+  it is missing, ask the owner to restore it. Never print, copy, commit or ask for it in chat, and don't make a
+  replacement for a real watch.
 - Bluetooth is mocked in tests (`ble-mock.js`; test hooks like `window.__test_installMultiBLEMock`).
   Real devices: BOOKOO scale (service `0x0FFE`) and Belka PORTAL (service `0x7400`).
 - The Portal's EC is already temperature-compensated to 25 °C on the device. Don't compensate again.

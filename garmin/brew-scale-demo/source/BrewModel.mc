@@ -1,8 +1,19 @@
+import Toybox.Application.Storage;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
 //! Lighter than this is an empty scale, not beans.
 const MIN_BEAN_GRAMS = 1.0f;
+
+//! A shorter run is a slip of the finger, and doesn't replace the previous brew.
+const MIN_BREW_MS = 10000;
+
+const PREVIOUS_BREW_KEY = "previousBrew";
+
+function formatTime(milliseconds as Number) as String {
+    var seconds = milliseconds / 1000;
+    return (seconds / 60).toString() + ":" + (seconds % 60).format("%02d");
+}
 
 //! What the screen shows, kept up to date by the scale.
 class BrewModel extends BookooScale.ScaleListener {
@@ -11,11 +22,17 @@ class BrewModel extends BookooScale.ScaleListener {
     var statusIsProblem as Boolean = false;
     var beanGrams as Float?;
     var timerRunning as Boolean = false;
+    //! Like "3:05 286g". Kept when the app closes.
+    var previousBrew as String?;
     private var _client as BookooScale.ScaleClient;
 
     function initialize() {
         BookooScale.ScaleListener.initialize();
         _client = new BookooScale.ScaleClient(self, createTransport());
+        var saved = Storage.getValue(PREVIOUS_BREW_KEY);
+        if (saved instanceof String) {
+            previousBrew = saved;
+        }
     }
 
     function isReady() as Boolean {
@@ -103,9 +120,22 @@ class BrewModel extends BookooScale.ScaleListener {
         // The scale's clock moving means its timer runs, even if it was started
         // on the scale itself.
         var last = reading;
+        if (timerRunning && last != null && next.milliseconds == last.milliseconds) {
+            saveBrew(next);
+        }
         timerRunning = last != null && next.milliseconds > last.milliseconds;
         reading = next;
         WatchUi.requestUpdate();
+    }
+
+    //! Called as the timer stops, before the brewer is lifted off.
+    private function saveBrew(end as BookooScale.WeightReading) as Void {
+        if (end.milliseconds < MIN_BREW_MS) {
+            return;
+        }
+        var brew = formatTime(end.milliseconds) + " " + end.grams.format("%.0f") + "g";
+        previousBrew = brew;
+        Storage.setValue(PREVIOUS_BREW_KEY, brew);
     }
 
     function onCommandResult(command as BookooScale.ScaleCommand, result as BookooScale.CommandResult) as Void {

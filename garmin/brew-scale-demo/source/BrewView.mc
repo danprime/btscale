@@ -67,9 +67,8 @@ class BrewView extends WatchUi.View {
         var running = _model.timerRunning;
         var stopped = _model.needsReset();
         var timerColor = running ? COLOR_GO : (stopped ? COLOR_STOPPED : COLOR_MAIN);
-        var seconds = reading.milliseconds / 1000;
         drawText(dc, 0.5, 0.24, Graphics.FONT_NUMBER_MILD, timerColor,
-            (seconds / 60).toString() + ":" + (seconds % 60).format("%02d"));
+            formatTime(reading.milliseconds));
 
         drawWeight(dc, reading.grams.format("%.1f"));
 
@@ -87,7 +86,8 @@ class BrewView extends WatchUi.View {
         }
     }
 
-    //! Under the weight: a message, else the ratio and flow.
+    //! Under the weight: a message, else the previous brew until the timer
+    //! starts, else the ratio and flow.
     private function drawBrewLine(dc as Graphics.Dc, reading as BookooScale.WeightReading) as Void {
         var y = 0.74;
         var flow = reading.flowRate.format("%.1f") + " g/s";
@@ -95,6 +95,8 @@ class BrewView extends WatchUi.View {
         if (_model.status.length() > 0) {
             drawText(dc, 0.57, y, Graphics.FONT_XTINY,
                 _model.statusIsProblem ? COLOR_STOPPED : COLOR_MAIN, _model.status);
+        } else if (_model.previousBrew != null && reading.milliseconds == 0) {
+            drawPreviousBrew(dc, y);
         } else if (_model.beanGrams == null && reading.milliseconds == 0) {
             drawText(dc, 0.5, y, Graphics.FONT_XTINY, COLOR_QUIET, "Hold UP: save beans");
         } else if (ratio == null) {
@@ -108,6 +110,13 @@ class BrewView extends WatchUi.View {
         }
     }
 
+    private function drawPreviousBrew(dc as Graphics.Dc, y as Float) as Void {
+        var brew = _model.previousBrew;
+        if (brew != null) {
+            drawText(dc, 0.5, y, Graphics.FONT_XTINY, COLOR_QUIET, "Prev: " + brew);
+        }
+    }
+
     //! Not connected: say what is going on instead of showing empty numbers.
     private function drawStatus(dc as Graphics.Dc) as Void {
         drawText(dc, 0.5, 0.47, Graphics.FONT_MEDIUM, COLOR_MAIN, _model.status);
@@ -115,6 +124,7 @@ class BrewView extends WatchUi.View {
         if (problem != null) {
             drawText(dc, 0.5, 0.62, Graphics.FONT_XTINY, COLOR_QUIET, problem);
         }
+        drawPreviousBrew(dc, 0.76);
         drawButtonMark(dc, START_ANGLE, _model.isIdle() ? COLOR_GO : COLOR_STOPPED);
         drawHint(dc, 0.89, 0.25, Graphics.TEXT_JUSTIFY_RIGHT, _model.isIdle() ? "CONNECT" : "CANCEL");
     }
